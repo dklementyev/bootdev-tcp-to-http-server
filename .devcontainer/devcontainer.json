@@ -1,0 +1,11 @@
+{
+  "image": "mcr.microsoft.com/devcontainers/base:debian",
+  "features": {
+    "ghcr.io/devcontainers/features/go": "1",
+    "ghcr.io/itsmechlark/features/postgresql:1": {
+      "database": "postgres",
+      "username": "postgres"
+    }
+  },
+  "postCreateCommand": "go install github.com/bootdotdev/bootdev@latest && go install github.com/pressly/goose/v3/cmd/goose@latest && go install github.com/sqlc-dev/sqlc/cmd/sqlc@latest && echo 'export PATH=\"$HOME/go/bin:$PATH\"' >> ~/.bashrc"
+}
